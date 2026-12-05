@@ -1,13 +1,13 @@
 package main
 
 import (
-
 	"fmt"
+	"strings"
 	"unicode"
 )
-	
+
 func getName() (string, bool) {
-	
+
 	var name string
 	valid := true
 
@@ -15,9 +15,9 @@ func getName() (string, bool) {
 	fmt.Scanln(&name)
 
 	for _, characters := range name {
-		if !unicode.IsLetter (characters) {
-		valid = false
-	}
+		if !unicode.IsLetter(characters) {
+			valid = false
+		}
 	}
 
 	if !valid {
@@ -26,22 +26,21 @@ func getName() (string, bool) {
 
 	return name, valid
 
-	
 }
 
-func welcomeUser(name string){
+func welcomeUser(name string) {
 
-	switch name {
-	case "Peter", "peter":
+	switch strings.ToLower(name) {
+	case "peter":
 		fmt.Println("Hello Peter! Your task is to develop the Go application.")
 
-	case "Sara", "sara":
+	case "sara":
 		fmt.Println("Welcome Sara! We are happy to have you in our team.")
 
-	case "Nia", "nia":
+	case "nia":
 		fmt.Println("Hey Nia! Welcome back! Let's get started.")
 
-	case "Jack", "jack":
+	case "jack":
 		fmt.Println("Hi Jack! Your task is to review the project.")
 
 	default:
@@ -49,9 +48,6 @@ func welcomeUser(name string){
 	}
 
 }
-
-
-
 
 func main() {
 
